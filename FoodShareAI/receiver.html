@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Claims Portal – FoodShare AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">🌾</div>
+                <span>FoodShare AI</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Live Feed</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+            </nav>
+            <div id="user-nav-section" style="display: flex; gap: 1rem; align-items: center;"></div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 5rem;">
+        
+        <!-- Header Greeting Card -->
+        <div style="background-color: var(--primary-light); padding: 1.5rem 2rem; border: 1px solid rgba(16, 185, 129, 0.1); border-radius: 1.5rem; margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <span class="ai-badge" style="margin-bottom: 0.5rem; display: inline-block;">Beneficiary Agency Dashboard</span>
+                <h1 id="receiver-greeting" style="font-size: 1.85rem; color: #047857;">NGO Access: Loading...</h1>
+            </div>
+            <div style="font-size: 1.5rem;">💚</div>
+        </div>
+
+        <!-- 1. AI RECOMMENDED DIRECTORY FEED (★ SMART MATCHES) -->
+        <div style="margin-bottom: 3.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                <div>
+                    <h2 style="font-size: 1.5rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🧠</span> AI-Prioritized Rescue Recommendation Feed
+                    </h2>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">
+                        Our custom priority score sorts meals by highest impact (soonest expiry, highest quantity, closest location).
+                    </p>
+                </div>
+                <span class="ai-badge" style="background: linear-gradient(135deg, #059669 0%, #2563eb 100%);">Active AI Sorby Priority</span>
+            </div>
+            
+            <div class="grid-cols-3" id="ai-recommendations-list">
+                <!-- Populated dynamically by script.js -->
+                <div class="card" style="grid-column: span 3; text-align: center; color: var(--text-muted); padding: 2rem;">
+                    Analyzing available listings for matching profiles...
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. DIRECTORY SEARCH & INTERACTIVE FEED -->
+        <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 3.5rem;">
+            
+            <!-- Filters Panel -->
+            <div class="card" style="box-shadow: var(--shadow-sm); padding: 1.5rem;">
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #1e293b; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>🔍</span> Search & Filter Directory
+                </h3>
+                <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 2fr; gap: 1rem;" class="grid-cols-4">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label">Search Food / Or Donor Name</label>
+                        <input type="text" id="search-input" class="form-control" placeholder="Biryani, Palace Hotel, buns...">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label">Category</label>
+                        <select id="filter-category" class="form-control">
+                            <option value="All">All Categories</option>
+                            <option value="Veg">Vegetarian Only</option>
+                            <option value="Non-Veg">Non-Vegetarian Only</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label">Min Weight (kg)</label>
+                        <select id="filter-quantity" class="form-control">
+                            <option value="">Any weight</option>
+                            <option value="5">>= 5 kg</option>
+                            <option value="10">>= 10 kg</option>
+                            <option value="20">>= 20 kg</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label">Pickup City / Local Area</label>
+                        <input type="text" id="filter-location" class="form-control" placeholder="Uptown, campus, main st...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Feed Listings -->
+            <div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--text-main);">Available Food Exchange Feed</h3>
+                <div class="grid-cols-3" id="search-results-grid">
+                    <!-- Populated dynamically by script.js -->
+                    <div class="card" style="grid-column: span 3; text-align: center; color: var(--text-muted); padding: 2rem;">
+                        Fetching directory feed records...
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 3. ACTIONS & CLAIMS TRACKING REGISTRY -->
+        <div class="card" style="box-shadow: var(--shadow-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="font-size: 1.35rem; color: #1e293b; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>Claims Tracker</span>
+                </h2>
+                <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">History & Active Status</span>
+            </div>
+
+            <div class="table-container">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Food Item name</th>
+                            <th>Cat</th>
+                            <th>Qty (kg)</th>
+                            <th>Listed Donor Name</th>
+                            <th>Location Desk</th>
+                            <th>Claim Status</th>
+                            <th style="text-align: right;">Claims Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="receiver-claims-tbody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                                Loading claim tracking registry items...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="nav-container footer-container">
+            <div>
+                <h3 style="margin-bottom: 0.5rem;">FoodShare AI</h3>
+                <p style="font-size: 0.85rem;">Combating Food Waste with relational database architecture.</p>
+            </div>
+            <div style="font-size: 0.85rem;">
+                © 2026 Academic Mini Project. Built with pure Python & SQLite.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

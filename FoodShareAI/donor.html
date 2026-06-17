@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard – FoodShare AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">🌾</div>
+                <span>FoodShare AI</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Live Feed</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+            </nav>
+            <div id="user-nav-section" style="display: flex; gap: 1rem; align-items: center;"></div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 5rem;">
+        
+        <!-- Greeting -->
+        <div style="background-color: var(--primary-light); padding: 1.5rem 2rem; border: 1px solid rgba(16, 185, 129, 0.1); border-radius: 1.5rem; margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <span class="ai-badge" style="margin-bottom: 0.5rem; display: inline-block;">Donor Account Dashboard</span>
+                <h1 id="donor-greeting" style="font-size: 1.85rem; color: #047857;">Welcome back, Loading...</h1>
+            </div>
+            <div style="font-size: 1.5rem;">🏢</div>
+        </div>
+
+        <!-- Working Grid Layout -->
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2.5rem;" class="grid-cols-2">
+            
+            <!-- Left Column: Donate Food Form Sidebar -->
+            <div>
+                <div class="card" style="box-shadow: var(--shadow-md);">
+                    <h2 style="font-size: 1.35rem; margin-bottom: 1.5rem; color: #1e293b; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🍎</span> List Excess Food Donation
+                    </h2>
+                    <form id="donate-food-form">
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="food-name">Food Title & Description</label>
+                            <input type="text" id="food-name" class="form-control" placeholder="Vegetable Fried Rice & Curry" required>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label" for="food-category">Category</label>
+                                <select id="food-category" class="form-control">
+                                    <option value="Veg">Vegetarian</option>
+                                    <option value="Non-Veg">Non-Vegetarian</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="food-quantity">Weight (in kg)</label>
+                                <input type="number" step="0.1" id="food-quantity" class="form-control" placeholder="15" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="food-expiry">Safe Expiry Date & Hour</label>
+                            <input type="datetime-local" id="food-expiry" class="form-control" required>
+                            <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 0.25rem;">
+                                Enter estimated hour before food quality degrade.
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="food-pickup">Collection Pickup details</label>
+                            <input type="text" id="food-pickup" class="form-control" placeholder="Dock 4 rear gate, ring receptionist bell" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="food-phone">Public Contact Phone</label>
+                            <input type="text" id="food-phone" class="form-control" placeholder="+1 555-0192" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 0.75rem;">
+                            Submit Food Listing
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Donation Records list board -->
+            <div>
+                <div class="card" style="box-shadow: var(--shadow-sm); min-height: 400px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 style="font-size: 1.35rem; color: #1e293b;">My Food Listing Registry</h2>
+                        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">Live Updates</span>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Food Title</th>
+                                    <th>Cat</th>
+                                    <th>Qty</th>
+                                    <th>Safe Expiry</th>
+                                    <th>Pickup Spot</th>
+                                    <th>Status</th>
+                                    <th>Listed At</th>
+                                </tr>
+                            </thead>
+                            <tbody id="donor-history-tbody">
+                                <tr>
+                                    <td colspan="7" class="text-center" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                                        Loading listings registry entries...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="nav-container footer-container">
+            <div>
+                <h3 style="margin-bottom: 0.5rem;">FoodShare AI</h3>
+                <p style="font-size: 0.85rem;">Combating Food Waste with relational database architecture.</p>
+            </div>
+            <div style="font-size: 0.85rem;">
+                © 2026 Academic Mini Project. Built with pure Python & SQLite.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

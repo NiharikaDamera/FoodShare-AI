@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Performance & Reports – FoodShare AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">🌾</div>
+                <span>FoodShare AI</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Live Feed</a>
+                <a href="reports.html" class="nav-link active">Reports</a>
+            </nav>
+            <div id="user-nav-section" style="display: flex; gap: 1rem; align-items: center;"></div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 5rem;">
+
+        <div style="margin-bottom: 3rem; text-align: center;">
+            <span class="ai-badge" style="margin-bottom: 0.5rem; display: inline-block;">Platform Auditor Core</span>
+            <h1 style="font-size: 2.25rem; color: var(--text-main); margin-bottom: 0.5rem;">Analytical Auditing & Reports</h1>
+            <p style="color: var(--text-muted); font-size: 1.05rem;">Formal auditing dashboards displaying analytical logs, daily postings, expired elements, and saved quantities.</p>
+        </div>
+
+        <!-- Analytical Indicators Top -->
+        <div class="grid-cols-3" style="margin-bottom: 3.5rem;">
+            <div class="card" style="display: flex; align-items: center; gap: 1.5rem; background-color: var(--primary-light); border: 1px solid rgba(16, 185, 129, 0.2);">
+                <div style="font-size: 2.5rem; background: #ffffff; width: 4.5rem; height: 4.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);">🌾</div>
+                <div>
+                    <h3 style="color: var(--primary-hover); font-size: 1.85rem;" id="rep-waste-saved">...</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Total Waste Saved</p>
+                </div>
+            </div>
+            
+            <div class="card" style="display: flex; align-items: center; gap: 1.5rem; background-color: #f0f9ff; border: 1px solid rgba(59, 130, 246, 0.2);">
+                <div style="font-size: 2.5rem; background: #ffffff; width: 4.5rem; height: 4.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);">🥣</div>
+                <div>
+                    <h3 style="color: #0284c7; font-size: 1.85rem;" id="rep-meals-provided">...</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Meals Restored</p>
+                </div>
+            </div>
+
+            <div class="card" style="display: flex; align-items: center; gap: 1.5rem; background-color: #fdf2f8; border: 1px solid rgba(236, 72, 153, 0.2);">
+                <div style="font-size: 2.5rem; background: #ffffff; width: 4.5rem; height: 4.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);">📈</div>
+                <div>
+                    <h3 style="color: #db2777; font-size: 1.85rem;" id="rep-success-rate">...</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Platform Success Rate</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. Daily Donation Report Block -->
+        <div class="card" style="box-shadow: var(--shadow-sm); margin-bottom: 3rem;">
+            <div style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                <h2 style="font-size: 1.35rem; color: #1e293b; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>📅</span> Daily Food Donation Report
+                </h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Platform listings indexed during the current 24-hour cycle.</p>
+            </div>
+
+            <div class="table-container">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Food Item name</th>
+                            <th>Donor Establishment</th>
+                            <th>Category</th>
+                            <th>Listed weight</th>
+                            <th>Active Status</th>
+                            <th>Listing datetime</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rep-daily-tbody">
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">
+                                Generating daily donation records...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 2. Collection Log Report Block -->
+        <div class="card" style="box-shadow: var(--shadow-sm); margin-bottom: 3rem;">
+            <div style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                <h2 style="font-size: 1.35rem; color: #1e293b; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>🤝</span> Food Collection Report (Deliveries)
+                </h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Historical records of successful food retrievals and beneficiary distributions.</p>
+            </div>
+
+            <div class="table-container">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Rescued Food Detail</th>
+                            <th>Source Donor</th>
+                            <th>Retrieving NGO</th>
+                            <th>Weight Saved</th>
+                            <th>Feedback Remarks</th>
+                            <th>Collection Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rep-collected-tbody">
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">
+                                Fetching successful food collection histories...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3. Expired Food Audit Log Block -->
+        <div class="card" style="box-shadow: var(--shadow-sm);">
+            <div style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                <h2 style="font-size: 1.35rem; color: #991b1b; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>⚠️</span> Expired Food Waste Log
+                </h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Audit log of items which reached their safe shelf-life mark before collection could occur.</p>
+            </div>
+
+            <div class="table-container">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Wasted Food Item</th>
+                            <th>Source Donor</th>
+                            <th>Category</th>
+                            <th>Quantity (kg)</th>
+                            <th>Target safe expiry date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rep-expired-tbody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">
+                                Auditing expired food items...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="nav-container footer-container">
+            <div>
+                <h3 style="margin-bottom: 0.5rem;">FoodShare AI</h3>
+                <p style="font-size: 0.85rem;">Combating Food Waste with relational database architecture.</p>
+            </div>
+            <div style="font-size: 0.85rem;">
+                © 2026 Academic Mini Project. Built with pure Python & SQLite.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

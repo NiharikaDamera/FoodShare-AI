@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Live Statistics – FoodShare AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">🌾</div>
+                <span>FoodShare AI</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link active">Live Feed</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+            </nav>
+            <div id="user-nav-section" style="display: flex; gap: 1rem; align-items: center;"></div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 5rem;">
+
+        <div style="margin-bottom: 3rem; text-align: center;">
+            <span class="ai-badge" style="margin-bottom: 0.5rem; display: inline-block; background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);">Real-Time Database Metrics</span>
+            <h1 style="font-size: 2.25rem; color: var(--text-main); margin-bottom: 0.5rem;">Platform Live Operations</h1>
+            <p style="color: var(--text-muted); font-size: 1.05rem;">Real-time summary of environmental waste suppression, donation rates, and distribution success levels.</p>
+        </div>
+
+        <!-- 1. Stats Row -->
+        <div class="grid-cols-4" style="margin-bottom: 2.5rem;">
+            <div class="card stat-card emerald">
+                <div class="stat-value" id="dash-total-donations">...</div>
+                <div class="stat-label">Total Listings Registered</div>
+            </div>
+            <div class="card stat-card blue">
+                <div class="stat-value" id="dash-available-donations">...</div>
+                <div class="stat-label">Stock Listings Available</div>
+            </div>
+            <div class="card stat-card emerald">
+                <div class="stat-value" id="dash-collected-donations">...</div>
+                <div class="stat-label">Successful Deliveries</div>
+            </div>
+            <div class="card stat-card red">
+                <div class="stat-value" id="dash-expired-donations">...</div>
+                <div class="stat-label">Expired Listings</div>
+            </div>
+        </div>
+
+        <div class="grid-cols-3" style="margin-bottom: 3.5rem;">
+            <!-- Waste KPI -->
+            <div class="card stat-card amber">
+                <div class="stat-value" id="dash-waste">...</div>
+                <div class="stat-label">Waste Checked From Landfills</div>
+            </div>
+            
+            <!-- Meals KPI -->
+            <div class="card stat-card emerald">
+                <div class="stat-value" id="dash-meals">...</div>
+                <div class="stat-label">Healthy Meals Furnished</div>
+            </div>
+
+            <!-- Collective success rate bar -->
+            <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                    <span class="stat-label" style="text-align: left;">Platform Success Rate</span>
+                    <span id="dash-success-rate" style="font-size: 1.5rem; font-weight: 700; color: var(--primary-hover);">...</span>
+                </div>
+                <div style="width: 100%; height: 8px; background-color: #e2e8f0; border-radius: 999px; overflow: hidden;">
+                    <div id="dash-success-rate-bar" style="width: 0%; height: 100%; background-color: var(--primary); transition: width 0.6s ease-out;"></div>
+                </div>
+                <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; text-align: left;">
+                    Formula: (Collected Actions / Total Registered Actions) * 100
+                </span>
+            </div>
+        </div>
+
+        <!-- 2. Recent Donations table log -->
+        <div class="card" style="box-shadow: var(--shadow-sm); margin-bottom: 3.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <div>
+                    <h2 style="font-size: 1.35rem; color: #1e293b;">Recent Public Listings Log</h2>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Incoming list stream of excess food listings logged across our network.</p>
+                </div>
+                <button onclick="loadPlatformMetrics()" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
+                    🗘 Refresh Feed
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="custom-table" id="recent-donations-table">
+                    <thead>
+                        <tr>
+                            <th>Food Item name</th>
+                            <th>Category</th>
+                            <th>Quantity (kg)</th>
+                            <th>Log Donor</th>
+                            <th>Status Code</th>
+                            <th>Created Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-donations-tbody">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                                Loading live log listings stream...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="nav-container footer-container">
+            <div>
+                <h3 style="margin-bottom: 0.5rem;">FoodShare AI</h3>
+                <p style="font-size: 0.85rem;">Combating Food Waste with relational database architecture.</p>
+            </div>
+            <div style="font-size: 0.85rem;">
+                © 2026 Academic Mini Project. Built with pure Python & SQLite.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

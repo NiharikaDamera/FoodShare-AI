@@ -1,0 +1,6 @@
+{
+  "name": "FoodShare AI",
+  "description": "A food waste exchange platform connecting donors with NGOs using a smart priority recommendation system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

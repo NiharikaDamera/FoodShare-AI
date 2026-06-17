@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Access – FoodShare AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">🌾</div>
+                <span>FoodShare AI</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Live Feed</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 5rem; max-width: 900px;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h1 style="font-size: 2.25rem; color: var(--text-main); margin-bottom: 0.5rem;">Join the Food Rescue Mission</h1>
+            <p style="color: var(--text-muted); font-size: 1.05rem;">Access your donor portal or NGO claims directory below.</p>
+        </div>
+
+        <div class="card" style="padding: 2rem; box-shadow: var(--shadow-lg);">
+            <!-- Interactive Switch Tabs -->
+            <div class="tabs-header">
+                <button class="tab-btn active" id="donor-tab-btn" style="flex: 1; text-align: center; font-size: 1.1rem; padding-bottom: 1rem;">
+                    🏬 Food Donor Portal
+                </button>
+                <button class="tab-btn" id="receiver-tab-btn" style="flex: 1; text-align: center; font-size: 1.1rem; padding-bottom: 1rem;">
+                    💚 NGO / Receiver Portal
+                </button>
+            </div>
+
+            <!-- 1. DONOR PORTAL WRAPPER -->
+            <div id="donor-form-section" style="display: block;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;" class="grid-cols-2">
+                    
+                    <!-- Login column -->
+                    <div>
+                        <h2 style="font-size: 1.35rem; margin-bottom: 1.5rem; color: #1e293b;">Donor Login</h2>
+                        <form id="donor-login-form">
+                            <div class="form-group">
+                                <label class="form-label" for="d-login-email">Registered Email</label>
+                                <input type="email" id="d-login-email" class="form-control" placeholder="grandpalace@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="d-login-pass">Password</label>
+                                <input type="password" id="d-login-pass" class="form-control" required placeholder="••••••••">
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 0.75rem;">
+                                Login as Donor
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Register column -->
+                    <div style="border-left: 1px solid var(--border); padding-left: 2.5rem;">
+                        <h2 style="font-size: 1.35rem; margin-bottom: 1.5rem; color: #1e293b;">New Donor Registration</h2>
+                        <form id="donor-reg-form">
+                            <div class="form-group">
+                                <label class="form-label" for="d-reg-name">Establishment Name</label>
+                                <input type="text" id="d-reg-name" class="form-control" placeholder="The Grand Palace Hotel" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="d-reg-email">Valid Email Address</label>
+                                <input type="email" id="d-reg-email" class="form-control" placeholder="grandpalace@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="d-reg-pass">Establish Password</label>
+                                <input type="password" id="d-reg-pass" class="form-control" minlength="4" required placeholder="Min 4 characters">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="d-reg-address">Pickup Street Address</label>
+                                <input type="text" id="d-reg-address" class="form-control" placeholder="Downtown Main St, Suite 400" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="d-reg-contact">Contact Phone Number</label>
+                                <input type="text" id="d-reg-contact" class="form-control" placeholder="+1 555-0192" required>
+                            </div>
+                            <button type="submit" class="btn btn-secondary" style="width: 100%; font-size: 1rem; padding: 0.75rem;">
+                                Register Establishment
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 2. RECEIVER/NGO PORTAL WRAPPER -->
+            <div id="receiver-form-section" style="display: none;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;" class="grid-cols-2">
+                    
+                    <!-- Login Column -->
+                    <div>
+                        <h2 style="font-size: 1.35rem; margin-bottom: 1.5rem; color: #1e293b;">NGO / Receiver Login</h2>
+                        <form id="rec-login-form">
+                            <div class="form-group">
+                                <label class="form-label" for="r-login-email">Registered Email</label>
+                                <input type="email" id="r-login-email" class="form-control" placeholder="hope@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="r-login-pass">Password</label>
+                                <input type="password" id="r-login-pass" class="form-control" required placeholder="••••••••">
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 0.75rem;">
+                                Login as NGO / Receiver
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Register Column -->
+                    <div style="border-left: 1px solid var(--border); padding-left: 2.5rem;">
+                        <h2 style="font-size: 1.35rem; margin-bottom: 1.5rem; color: #1e293b;">Register as Beneficiary NGO</h2>
+                        <form id="rec-reg-form">
+                            <div class="form-group">
+                                <label class="form-label" for="r-reg-name">NGO / Receiver Name</label>
+                                <input type="text" id="r-reg-name" class="form-control" placeholder="Hope Food Rescue NGO" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="r-reg-email">Official Email Address</label>
+                                <input type="email" id="r-reg-email" class="form-control" placeholder="hope@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="r-reg-pass">Establish Password</label>
+                                <input type="password" id="r-reg-pass" class="form-control" minlength="4" required placeholder="Min 4 characters">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="r-reg-type">Beneficiary Classification</label>
+                                <select id="r-reg-type" class="form-control">
+                                    <option value="NGO">Registered NGO / Charity</option>
+                                    <option value="Shelter">Homeless Shelter</option>
+                                    <option value="Orphanage">Children's Home / Orphanage</option>
+                                    <option value="Individual">Individual Family / Advocate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="r-reg-address">Delivery / Distribution Address</label>
+                                <input type="text" id="r-reg-address" class="form-control" placeholder="32 Shelter Way, Uptown" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="r-reg-contact">Contact Phone Number</label>
+                                <input type="text" id="r-reg-contact" class="form-control" placeholder="+1 555-7722" required>
+                            </div>
+                            <button type="submit" class="btn btn-secondary" style="width: 100%; font-size: 1rem; padding: 0.75rem;">
+                                Register NGO Account
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="nav-container footer-container">
+            <div>
+                <h3 style="margin-bottom: 0.5rem;">FoodShare AI</h3>
+                <p style="font-size: 0.85rem;">Combating Food Waste with relational database architecture.</p>
+            </div>
+            <div style="font-size: 0.85rem;">
+                © 2026 Academic Mini Project. Built with pure Python & SQLite.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
